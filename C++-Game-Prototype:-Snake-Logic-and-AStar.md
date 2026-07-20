@@ -9,6 +9,9 @@
 
 不仅如此，为了贴合我们**高性能游戏开发与 AI 系统**的定位，我们还将为其植入 **A* (A-Star) 寻路算法**，让这条贪吃蛇化身为“AI 蛇”，在矩阵空间中自动寻找通往食物的最短安全路径。
 
+## 🎮 在线演示 (Live Demo)
+👉 **[点击这里体验 Web 端的 C++ AI 贪吃蛇实时演算动画](https://8Dis-like.github.io/GeekEden/demos/snake_wasm/index.html)**
+
 ## 一、 核心架构设计与数据结构选择
 
 在动手前，我们需要为游戏核心数据结构进行选型：
@@ -245,25 +248,6 @@ int main() {
 }
 ```
 
-## 三、 前端可视化展示方案推荐
-
-目前的代码虽然能在控制台跑出 ASCII 动画，但在展示到作品集或技术博客时显得不够现代。为了呈现最佳的效果，我强烈推荐以下**三种渐进式的前端展示方案**：
-
-### 1. 极致的网页端展示：WebAssembly (Wasm) + HTML5 Canvas（首选）
-既然 GeekEden 部署在 GitHub (Wiki/Pages) 上，让读者**直接在浏览器里看到 AI 贪吃蛇运行**是极其震撼的。
-- **做法**：将这段 C++ 代码通过 **Emscripten** 编译器编译为 `.wasm` 格式。将 `render()` 函数中的 `cout` 输出，替换为调用 HTML5 Canvas API（画矩形）。
-- **优势**：读者无需下载任何环境，打开网页即可看到平滑 60 帧的 AI 贪吃蛇演算动画，完美契合高性能 C++ 核心逻辑。
-
-### 2. 现代 2D 游戏引擎：Raylib
-如果你想将它做成一个桌面级应用程序：
-- **做法**：引入 **Raylib**。它是一个用纯 C 编写的超轻量级图形库。将 C++ 核心逻辑 `SnakeGame` 完全分离，外部主循环调用 `BeginDrawing()` 和 `DrawRectangle()` 来渲染界面。
-- **优势**：代码改动极小，能瞬间把你的命令行应用变成一个带窗口、带色彩渲染、带帧率控制的现代化可执行程序 (exe)。
-
-### 3. 前后端分离架构方案：WebSocket + React/Vue (适合 MMO 演示)
-如果我们的目的是演示 MMO 的底层架构：
-- **做法**：C++ 服务端保持原有的更新频率（如 TickRate=20），在后台运行这套 `SnakeGame` 逻辑。引入诸如 `uWebSockets` 的 C++ 库，将蛇的坐标通过 JSON 广播给前端。前端用 React + CSS Grid 绘制网格，接收数据并刷新。
-- **优势**：完美模拟了“服务端进行 AI 运算及校验，客户端纯粹负责渲染表现”的大型 MMO 游戏经典通信模型。
-
 
 ---
 
@@ -277,6 +261,9 @@ int main() {
 After four days of intense deep dives into OOP vs. ECS architectures, smart pointer memory management, STL under-the-hood mechanisms, and concurrent programming, Day 5 focuses on integrating everything we've learned to develop a comprehensive game prototype: **The classic Snake Game**.
 
 Moreover, to align with our focus on **High-Performance Game Development and AI Systems**, we'll inject an **A* (A-Star) Pathfinding Algorithm** into the game. This transforms our snake into an "AI Snake" that autonomously calculates the shortest safe path to its food in a grid-based space.
+
+## 🎮 Live Demo
+👉 **[Click here to experience the WebAssembly C++ AI Snake live rendering animation](https://8Dis-like.github.io/GeekEden/demos/snake_wasm/index.html)**
 
 ## 1. Core Architecture Design & Data Structure Selection
 
@@ -513,22 +500,3 @@ int main() {
     return 0;
 }
 ```
-
-## 3. Frontend Visualization Recommendations
-
-While the current code successfully prints an ASCII animation in the console, it lacks a modern touch when showcased in a portfolio or a technical blog. To present this perfectly, I highly recommend the following **three progressive frontend visualization solutions**:
-
-### 1. Ultimate Web Presentation: WebAssembly (Wasm) + HTML5 Canvas (Highly Recommended)
-Since GeekEden is deployed on GitHub (Wiki/Pages), allowing readers to **see the AI snake run directly in their browser** is incredibly impactful.
-- **Approach**: Compile this C++ code into a `.wasm` format using the **Emscripten** compiler. Replace the `cout` outputs in the `render()` function with calls to the HTML5 Canvas API (drawing rectangles).
-- **Advantage**: Readers don't need to download or setup environments. They just open the web page and experience a smooth 60 FPS AI snake animation, perfectly demonstrating your high-performance C++ core logic natively on the web.
-
-### 2. Modern 2D Game Engine: Raylib
-If you intend to package it as a native desktop application:
-- **Approach**: Introduce **Raylib**, an extremely lightweight graphics library written in pure C. Completely decouple the C++ core logic (`SnakeGame`) and have an external main loop call `BeginDrawing()` and `DrawRectangle()` to render the interface.
-- **Advantage**: Requires very minimal code changes but instantly transforms your command-line app into a modern executable (exe) with a window, color rendering, and frame rate controls.
-
-### 3. Decoupled Client-Server Architecture: WebSocket + React/Vue (For MMO Demo)
-If the overarching goal is to demonstrate an MMO's underlying architecture:
-- **Approach**: The C++ server maintains its tick rate (e.g., TickRate=20), running the `SnakeGame` logic in the background. Use a C++ library like `uWebSockets` to broadcast the snake's coordinates via JSON. The frontend, built with React + CSS Grid, simply receives this data and re-renders the grid.
-- **Advantage**: This perfectly simulates the classic communication model of large-scale MMO games: "The server handles AI calculations and validation, while the client is purely responsible for visual rendering."
